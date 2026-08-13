@@ -36,4 +36,8 @@
     "vite": "^6.2.3",
     "@types/express": "^4.17.21"
   }
+  "scripts": {
+  "build": "...",
+  "start": "node dist/server.cjs"
+}
 }
