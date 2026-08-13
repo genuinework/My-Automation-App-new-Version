@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "My Automation App",
+  "version": "1.3.0",
+  "description": "Capture 3 webpage elements, save reusable automation workflows, and send data to Google Sheets.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "My Automation App"
+  }
+}

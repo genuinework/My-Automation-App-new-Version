@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: my-automation-app
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GOOGLE_APPS_SCRIPT_URL
+        value: https://script.google.com/macros/s/AKfycbxr-XL0slOWJmDXsTJ70UsOti0HU9ndHcoKnoTvr3VJ8Xbu2l9uVhVjIFBqrgkcT7bRbQ/exec
+      - key: DATABASE_URL
+        sync: false

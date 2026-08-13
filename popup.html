@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Automation App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>My Automation App</h1>
+      <p class="subtitle">3-Element Web Automation</p>
+    </header>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">Start Element Picker</button>
+      <button id="stopBtn" class="btn btn-secondary" disabled>Stop Picker</button>
+    </div>
+
+    <div class="status-bar">
+      <div id="statusCounter" class="status-counter">0/3 selected</div>
+      <div id="statusMessage" class="status-message info">Ready</div>
+    </div>
+
+    <div class="elements-grid">
+      <!-- Element 1 Card -->
+      <div class="element-card" id="cardEl1">
+        <div class="card-header">
+          <span class="card-title">Element 1</span>
+          <div class="card-actions">
+            <button class="btn-select-slot btn-xs" data-slot="1">Select Element 1</button>
+            <button class="btn-clear-slot btn-xs btn-danger-outline" data-slot="1" title="Clear Element 1">&times;</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="el1Text">Selected Text:</label>
+          <textarea id="el1Text" readonly rows="2" placeholder="No Element 1 selected..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group flex-1">
+            <label for="el1Tag">Tag</label>
+            <input type="text" id="el1Tag" readonly placeholder="HTML Tag">
+          </div>
+          <div class="field-group flex-2">
+            <label for="el1Selector">Selector</label>
+            <input type="text" id="el1Selector" readonly placeholder="CSS Selector">
+          </div>
+        </div>
+      </div>
+
+      <!-- Element 2 Card -->
+      <div class="element-card" id="cardEl2">
+        <div class="card-header">
+          <span class="card-title">Element 2</span>
+          <div class="card-actions">
+            <button class="btn-select-slot btn-xs" data-slot="2">Select Element 2</button>
+            <button class="btn-clear-slot btn-xs btn-danger-outline" data-slot="2" title="Clear Element 2">&times;</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="el2Text">Selected Text:</label>
+          <textarea id="el2Text" readonly rows="2" placeholder="No Element 2 selected..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group flex-1">
+            <label for="el2Tag">Tag</label>
+            <input type="text" id="el2Tag" readonly placeholder="HTML Tag">
+          </div>
+          <div class="field-group flex-2">
+            <label for="el2Selector">Selector</label>
+            <input type="text" id="el2Selector" readonly placeholder="CSS Selector">
+          </div>
+        </div>
+      </div>
+
+      <!-- Element 3 Card -->
+      <div class="element-card" id="cardEl3">
+        <div class="card-header">
+          <span class="card-title">Element 3</span>
+          <div class="card-actions">
+            <button class="btn-select-slot btn-xs" data-slot="3">Select Element 3</button>
+            <button class="btn-clear-slot btn-xs btn-danger-outline" data-slot="3" title="Clear Element 3">&times;</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="el3Text">Selected Text:</label>
+          <textarea id="el3Text" readonly rows="2" placeholder="No Element 3 selected..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group flex-1">
+            <label for="el3Tag">Tag</label>
+            <input type="text" id="el3Tag" readonly placeholder="HTML Tag">
+          </div>
+          <div class="field-group flex-2">
+            <label for="el3Selector">Selector</label>
+            <input type="text" id="el3Selector" readonly placeholder="CSS Selector">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="sendSheetsBtn" class="btn btn-sheets" disabled>Send 3 Elements to Google Sheets</button>
+      <div class="action-row">
+        <button id="saveWorkflowBtn" class="btn btn-purple" disabled>Save Workflow</button>
+        <button id="copyBtn" class="btn btn-action" disabled>Copy All Data</button>
+        <button id="clearBtn" class="btn btn-danger">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Saved Workflows Section -->
+    <div class="workflows-section">
+      <div class="section-header">
+        <span class="section-title">Saved Workflows</span>
+        <span id="workflowsCounter" class="workflows-badge">0 saved workflows</span>
+      </div>
+      <div id="workflowsList" class="workflows-list">
+        <div class="empty-workflows">No saved workflows yet.</div>
+      </div>
+      <div class="section-footer">
+        <button id="clearAllWorkflowsBtn" class="btn btn-xs btn-danger-outline" style="display: none;">Clear All Workflows</button>
+      </div>
+    </div>
+
+    <!-- Webpage DOM Automation Section -->
+    <div class="automation-section">
+      <div class="section-header">
+        <span class="section-title">Webpage DOM Automation</span>
+        <span id="autoStatusBadge" class="auto-badge stopped">Stopped</span>
+      </div>
+
+      <div class="field-group">
+        <label for="autoWorkflowSelect">Workflow:</label>
+        <select id="autoWorkflowSelect" class="form-select">
+          <option value="">-- Select Workflow --</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="autoIntervalSelect">Interval:</label>
+        <select id="autoIntervalSelect" class="form-select">
+          <option value="10">10 Seconds</option>
+          <option value="30" selected>30 Seconds</option>
+          <option value="60">1 Minute</option>
+          <option value="300">5 Minutes</option>
+        </select>
+      </div>
+
+      <div id="autoStatusCard" class="auto-status-card">
+        <div class="auto-status-header">
+          <span class="auto-status-label">Status:</span>
+          <span id="autoStatusText" class="auto-status-value stopped">Stopped</span>
+        </div>
+        <div id="autoDetails" class="auto-details">
+          <div class="auto-detail-row">
+            <span>Successful Runs:</span>
+            <strong id="autoDetailSuccess" class="stat-success">0</strong>
+          </div>
+          <div class="auto-detail-row">
+            <span>Failed Runs:</span>
+            <strong id="autoDetailFailed" class="stat-failed">0</strong>
+          </div>
+          <div class="auto-detail-row">
+            <span>Last Run:</span>
+            <strong id="autoDetailLastRun">-</strong>
+          </div>
+          <div class="auto-detail-row highlight-row">
+            <span>Next Run:</span>
+            <strong id="autoDetailNextRun" class="stat-next">-</strong>
+          </div>
+        </div>
+        <div id="autoMessage" class="auto-message-text info">DOM Automation stopped.</div>
+      </div>
+
+      <div class="action-row">
+        <button id="startAutoBtn" class="btn btn-purple">Start DOM Automation</button>
+        <button id="stopAutoBtn" class="btn btn-secondary" disabled>Stop DOM Automation</button>
+      </div>
+    </div>
+
+    <!-- Background API Automation Section -->
+    <div class="automation-section bg-api-section">
+      <div class="section-header">
+        <span class="section-title">Background API Automation</span>
+        <span id="bgApiStatusBadge" class="auto-badge stopped">Stopped</span>
+      </div>
+
+      <div class="field-group">
+        <label for="bgApiUrl">API URL:</label>
+        <input type="text" id="bgApiUrl" class="form-input" placeholder="https://api.example.com/data">
+      </div>
+
+      <div class="field-row">
+        <div class="field-group flex-1">
+          <label for="bgApiMethod">Method:</label>
+          <select id="bgApiMethod" class="form-select">
+            <option value="GET" selected>GET</option>
+            <option value="POST">POST</option>
+          </select>
+        </div>
+        <div class="field-group flex-1">
+          <label for="bgApiInterval">Refresh Interval:</label>
+          <select id="bgApiInterval" class="form-select">
+            <option value="10">10 Seconds</option>
+            <option value="30" selected>30 Seconds</option>
+            <option value="60">1 Minute</option>
+            <option value="300">5 Minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-top: 4px;">
+        <button id="bgApiTestBtn" class="btn btn-action flex-1">Test API</button>
+      </div>
+
+      <!-- JSON Test Response & Mapping Container -->
+      <div id="bgApiTestContainer" class="bg-api-test-container" style="display: none; margin-top: 6px;">
+        <div class="field-group">
+          <label>API JSON Response:</label>
+          <textarea id="bgApiResponseJson" readonly rows="4" class="code-preview" placeholder="JSON Response will appear here..."></textarea>
+        </div>
+
+        <div class="mapping-box">
+          <div class="mapping-title">Field Mapping (JSON Keys):</div>
+          <div class="field-row">
+            <div class="field-group flex-1">
+              <label for="mapPeriod">Period Key:</label>
+              <input type="text" id="mapPeriod" class="form-input" value="period" placeholder="e.g. period">
+            </div>
+            <div class="field-group flex-1">
+              <label for="mapNumber">Number Key:</label>
+              <input type="text" id="mapNumber" class="form-input" value="number" placeholder="e.g. number">
+            </div>
+            <div class="field-group flex-1">
+              <label for="mapBigSmall">Big/Small Key:</label>
+              <input type="text" id="mapBigSmall" class="form-input" value="bigSmall" placeholder="e.g. bigSmall">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Background API Status Card -->
+      <div id="bgApiStatusCard" class="auto-status-card" style="margin-top: 6px;">
+        <div class="auto-status-header">
+          <span class="auto-status-label">Status:</span>
+          <span id="bgApiStatusText" class="auto-status-value stopped">Stopped</span>
+        </div>
+        <div id="bgApiDetails" class="auto-details">
+          <div class="auto-detail-row">
+            <span>Successful Runs:</span>
+            <strong id="bgApiSuccess" class="stat-success">0</strong>
+          </div>
+          <div class="auto-detail-row">
+            <span>Failed Runs:</span>
+            <strong id="bgApiFailed" class="stat-failed">0</strong>
+          </div>
+          <div class="auto-detail-row">
+            <span>Last Period:</span>
+            <strong id="bgApiLastPeriod" class="stat-period">-</strong>
+          </div>
+          <div class="auto-detail-row">
+            <span>Last Run:</span>
+            <strong id="bgApiLastRun">-</strong>
+          </div>
+          <div class="auto-detail-row highlight-row">
+            <span>Next Run:</span>
+            <strong id="bgApiNextRun" class="stat-next">-</strong>
+          </div>
+        </div>
+        <div id="bgApiMessage" class="auto-message-text info">Background API automation stopped.</div>
+      </div>
+
+      <div class="action-row" style="margin-top: 6px;">
+        <button id="bgApiStartBtn" class="btn btn-purple">Start Background Automation</button>
+        <button id="bgApiStopBtn" class="btn btn-secondary" disabled>Stop Background Automation</button>
+      </div>
+    </div>
+
+    <!-- Save Workflow Modal -->
+    <div id="saveWorkflowModal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <h3>Save Workflow</h3>
+        <div class="modal-field">
+          <label for="workflowNameInput">Workflow Name</label>
+          <input type="text" id="workflowNameInput" placeholder="e.g. 3-Element Workflow" autofocus>
+        </div>
+        <div class="modal-actions">
+          <button id="confirmSaveWorkflowBtn" class="btn btn-primary">Save</button>
+          <button id="cancelSaveWorkflowBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Single Workflow Modal -->
+    <div id="deleteConfirmModal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <h3>Delete Workflow</h3>
+        <p id="deleteConfirmMsg" class="modal-text">Delete workflow?</p>
+        <div class="modal-actions">
+          <button id="confirmDeleteBtn" class="btn btn-danger-solid">Delete</button>
+          <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear All Workflows Modal -->
+    <div id="clearAllConfirmModal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <h3>Clear All Workflows</h3>
+        <p class="modal-text">Delete all saved workflows?</p>
+        <div class="modal-actions">
+          <button id="confirmClearAllWorkflowsBtn" class="btn btn-danger-solid">Clear All</button>
+          <button id="cancelClearAllWorkflowsBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

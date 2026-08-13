@@ -1,0 +1,6 @@
+{
+  "name": "My Automation App",
+  "description": "Chrome Extension Manifest V3 - 4 Element Capture, Workflow Manager, and Google Sheets Automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
